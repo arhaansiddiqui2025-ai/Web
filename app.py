@@ -10,75 +10,86 @@ st.set_page_config(
 )
 
 # ----------------------------
-# APPLE STYLE DARK GLASS UI
+# PREMIUM DARK GLASS SYSTEM UI
 # ----------------------------
 st.markdown("""
 <style>
 
-/* Background */
+/* Deep dark background */
 .main {
-    background: radial-gradient(circle at top, #111827, #000000);
+    background: radial-gradient(circle at top, #0a0f1c, #000000);
 }
 
-/* Title */
+/* Main title */
 .title {
-    font-size: 44px;
-    font-weight: 700;
-    color: #f5f5f7;
+    font-size: 54px;
+    font-weight: 800;
+    color: #ffffff;
     letter-spacing: -1px;
+    text-shadow: 0px 0px 25px rgba(0,255,255,0.15);
 }
 
 /* Subtitle */
 .subtitle {
-    color: rgba(255,255,255,0.6);
+    color: rgba(255,255,255,0.65);
     font-size: 16px;
     margin-bottom: 25px;
 }
 
-/* Glass Card */
+/* Glass card (premium frosted effect) */
 .card {
     background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(255,255,255,0.1);
-    backdrop-filter: blur(18px);
-    -webkit-backdrop-filter: blur(18px);
-    border-radius: 18px;
-    padding: 18px 20px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-    transition: 0.25s ease;
+    border: 1px solid rgba(255,255,255,0.08);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border-radius: 22px;
+    padding: 24px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.7);
+    transition: all 0.25s ease;
 }
 
-/* Hover */
+/* Hover lift effect */
 .card:hover {
-    transform: scale(1.02);
-    border: 1px solid rgba(0,255,255,0.2);
+    transform: translateY(-7px) scale(1.02);
+    border: 1px solid rgba(0,255,255,0.25);
+    box-shadow: 0 25px 80px rgba(0,255,255,0.12);
 }
 
-/* Sidebar */
+/* Sidebar premium dark panel */
 section[data-testid="stSidebar"] {
-    background: #0a0a0a;
+    background: linear-gradient(180deg, #05070d, #0a0f1c);
     border-right: 1px solid rgba(255,255,255,0.08);
 }
 
 /* Buttons */
 .stButton > button {
-    background: rgba(255,255,255,0.08);
+    background: rgba(255,255,255,0.07);
     color: white;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.15);
-    padding: 8px 14px;
-    transition: 0.2s;
+    border-radius: 12px;
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 10px 16px;
+    transition: 0.2s ease;
 }
 
 .stButton > button:hover {
-    background: rgba(0,255,255,0.15);
-    border: 1px solid rgba(0,255,255,0.3);
+    background: rgba(0,255,255,0.18);
+    border: 1px solid rgba(0,255,255,0.35);
+    transform: scale(1.05);
 }
 
 /* Inputs */
 input, textarea {
-    background-color: rgba(255,255,255,0.05) !important;
+    background-color: rgba(255,255,255,0.04) !important;
     color: white !important;
-    border-radius: 10px !important;
+    border-radius: 14px !important;
+    border: 1px solid rgba(255,255,255,0.1) !important;
+}
+
+/* Divider */
+hr {
+    border: none;
+    height: 1px;
+    background: rgba(255,255,255,0.08);
 }
 
 </style>
@@ -91,48 +102,49 @@ if "tasks" not in st.session_state:
     st.session_state.tasks = []
 
 # ----------------------------
-# SIDEBAR
+# SIDEBAR NAV
 # ----------------------------
 st.sidebar.title("🌐 Arhaan Web Tool")
+
 menu = st.sidebar.radio(
     "Navigation",
-    ["🏠 Home", "🧮 Calculator", "📋 Tasks", "ℹ️ About"]
+    ["🏠 Dashboard", "🧮 Calculator", "📋 Task Manager", "ℹ️ About"]
 )
 
 st.sidebar.markdown("---")
-st.sidebar.caption("🍎 Apple Glass UI Edition")
+st.sidebar.caption("Premium Glass UI System")
 
 # ----------------------------
-# HOME
+# DASHBOARD
 # ----------------------------
-if menu == "🏠 Home":
+if menu == "🏠 Dashboard":
 
     st.markdown('<div class="title">Arhaan Web Tool</div>', unsafe_allow_html=True)
-    st.markdown('<div class="subtitle">A premium Apple-style glass dashboard</div>', unsafe_allow_html=True)
+    st.markdown('<div class="subtitle">A premium modern dashboard experience</div>', unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown("""
         <div class="card">
-            🧠 Smart Layout<br>
-            <span style="color:rgba(255,255,255,0.6)">Clean dashboard structure</span>
+            ⚡ High Performance<br>
+            <span style="color:rgba(255,255,255,0.6)">Optimized UI rendering system</span>
         </div>
         """, unsafe_allow_html=True)
 
     with col2:
         st.markdown("""
         <div class="card">
-            ⚡ Fast UI<br>
-            <span style="color:rgba(255,255,255,0.6)">Smooth Streamlit experience</span>
+            🎨 Clean Interface<br>
+            <span style="color:rgba(255,255,255,0.6)">Minimal and modern layout system</span>
         </div>
         """, unsafe_allow_html=True)
 
     with col3:
         st.markdown("""
         <div class="card">
-            🍎 Apple Glass Design<br>
-            <span style="color:rgba(255,255,255,0.6)">Modern premium look</span>
+            🚀 Smart Layout<br>
+            <span style="color:rgba(255,255,255,0.6)">Structured dashboard workflow</span>
         </div>
         """, unsafe_allow_html=True)
 
@@ -150,24 +162,24 @@ elif menu == "🧮 Calculator":
 
     if st.button("Calculate"):
         if op == "Add":
-            res = a + b
+            r = a + b
         elif op == "Subtract":
-            res = a - b
+            r = a - b
         elif op == "Multiply":
-            res = a * b
+            r = a * b
         else:
-            res = a / b if b != 0 else "Error"
+            r = a / b if b != 0 else "Error"
 
         st.markdown(f"""
         <div class="card">
-            Result: <b>{res}</b>
+            Result: <b style="color:#00ffe1">{r}</b>
         </div>
         """, unsafe_allow_html=True)
 
 # ----------------------------
-# TASKS
+# TASK MANAGER
 # ----------------------------
-elif menu == "📋 Tasks":
+elif menu == "📋 Task Manager":
 
     st.markdown('<div class="title">Task Manager</div>', unsafe_allow_html=True)
 
@@ -178,15 +190,19 @@ elif menu == "📋 Tasks":
             st.session_state.tasks.append(task)
 
     for i, t in enumerate(st.session_state.tasks):
-        st.markdown(f"""
-        <div class="card">
-            ✔ {t}
-        </div>
-        """, unsafe_allow_html=True)
+        col1, col2 = st.columns([5, 1])
 
-        if st.button("Remove", key=i):
-            st.session_state.tasks.pop(i)
-            st.rerun()
+        with col1:
+            st.markdown(f"""
+            <div class="card">
+                ✔ {t}
+            </div>
+            """, unsafe_allow_html=True)
+
+        with col2:
+            if st.button("❌", key=f"del{i}"):
+                st.session_state.tasks.pop(i)
+                st.rerun()
 
 # ----------------------------
 # ABOUT
@@ -197,10 +213,17 @@ elif menu == "ℹ️ About":
 
     st.markdown("""
     <div class="card">
-        🌐 <b>Arhaan Web Tool</b><br><br>
-        🍎 Apple Glass UI Design<br>
-        ⚡ Built with Streamlit only<br>
-        🧠 Simple + Clean + Fast<br>
-        🚀 Designed for portfolio use
+        🌐 <b>Arhaan Web Tool v7</b><br><br>
+        ✔ Premium glass-style UI system<br>
+        ✔ High-end dashboard layout<br>
+        ✔ Smooth interactive components<br>
+        ✔ Lightweight Streamlit architecture<br>
+        ✔ Designed for production-level feel
     </div>
-    """, unsafe_allow_html=True)
+    """)
+
+# ----------------------------
+# FOOTER
+# ----------------------------
+st.markdown("---")
+st.caption("Developed by Arhaan")
