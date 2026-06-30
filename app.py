@@ -5,127 +5,149 @@ import time
 # PAGE CONFIG
 # ----------------------------
 st.set_page_config(
-    page_title="Arhaan Web Hub",
+    page_title="Arhaan Web Hub v2",
     page_icon="🌐",
-    layout="centered"
+    layout="wide"
 )
 
 # ----------------------------
-# CUSTOM STYLE
+# STYLE (DASHBOARD LOOK)
 # ----------------------------
 st.markdown("""
     <style>
+        .main {
+            background-color: #0b1220;
+        }
         .title {
-            text-align: center;
-            font-size: 40px;
+            font-size: 36px;
             font-weight: bold;
             color: #00ffe1;
         }
-        .subtitle {
-            text-align: center;
-            color: #94a3b8;
-        }
-        .box {
+        .card {
             background: rgba(255,255,255,0.05);
-            padding: 20px;
-            border-radius: 15px;
-            margin-top: 15px;
+            padding: 15px;
+            border-radius: 12px;
+            margin-bottom: 10px;
+        }
+        .small {
+            color: #94a3b8;
         }
     </style>
 """, unsafe_allow_html=True)
 
 # ----------------------------
-# HEADER
+# SIDEBAR MENU
 # ----------------------------
-st.markdown('<div class="title">🌐 Arhaan Web Hub</div>', unsafe_allow_html=True)
-st.markdown('<div class="subtitle">Simple Multi-Tool Website (No AI, No extra modules)</div>', unsafe_allow_html=True)
-
-st.markdown("---")
-
-# ----------------------------
-# MENU
-# ----------------------------
-menu = st.selectbox(
-    "Choose a section",
-    ["🏠 Home", "🧮 Calculator", "📋 To-Do List", "ℹ️ About"]
+st.sidebar.title("🌐 Arhaan Web Hub v2")
+menu = st.sidebar.radio(
+    "Navigate",
+    ["🏠 Dashboard", "🧮 Calculator", "📋 To-Do", "📝 Notes", "ℹ️ About"]
 )
 
-# ----------------------------
-# HOME PAGE
-# ----------------------------
-if menu == "🏠 Home":
-    st.markdown('<div class="box">', unsafe_allow_html=True)
-    st.subheader("Welcome 👋")
-    st.write("This is a simple Streamlit website with multiple tools.")
-    st.write("No AI, no external libraries — only Streamlit core features.")
-    st.markdown("</div>", unsafe_allow_html=True)
+st.sidebar.markdown("---")
+st.sidebar.caption("⚡ Built with Streamlit")
 
 # ----------------------------
-# CALCULATOR PAGE
+# SESSION STATES
+# ----------------------------
+if "tasks" not in st.session_state:
+    st.session_state.tasks = []
+
+if "notes" not in st.session_state:
+    st.session_state.notes = ""
+
+# ----------------------------
+# DASHBOARD
+# ----------------------------
+if menu == "🏠 Dashboard":
+    st.markdown('<div class="title">🌐 Dashboard</div>', unsafe_allow_html=True)
+    st.write("Welcome to your upgraded web hub 🚀")
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.markdown('<div class="card">📋 Tasks<br><span class="small">Manage your to-do list</span></div>', unsafe_allow_html=True)
+
+    with col2:
+        st.markdown('<div class="card">🧮 Calculator<br><span class="small">Basic math tool</span></div>', unsafe_allow_html=True)
+
+    with col3:
+        st.markdown('<div class="card">📝 Notes<br><span class="small">Write and save notes</span></div>', unsafe_allow_html=True)
+
+# ----------------------------
+# CALCULATOR
 # ----------------------------
 elif menu == "🧮 Calculator":
-    st.markdown('<div class="box">', unsafe_allow_html=True)
-    st.subheader("Basic Calculator")
+    st.title("🧮 Calculator")
 
-    num1 = st.number_input("Enter first number")
-    num2 = st.number_input("Enter second number")
+    num1 = st.number_input("First number")
+    num2 = st.number_input("Second number")
 
-    operation = st.selectbox("Choose operation", ["Add", "Subtract", "Multiply", "Divide"])
+    op = st.selectbox("Operation", ["Add", "Subtract", "Multiply", "Divide"])
 
     if st.button("Calculate"):
-        if operation == "Add":
+        if op == "Add":
             result = num1 + num2
-        elif operation == "Subtract":
+        elif op == "Subtract":
             result = num1 - num2
-        elif operation == "Multiply":
+        elif op == "Multiply":
             result = num1 * num2
         else:
-            result = num1 / num2 if num2 != 0 else "Cannot divide by zero"
+            result = num1 / num2 if num2 != 0 else "Error"
 
         st.success(f"Result: {result}")
 
-    st.markdown("</div>", unsafe_allow_html=True)
-
 # ----------------------------
-# TO-DO LIST PAGE
+# TO-DO LIST
 # ----------------------------
-elif menu == "📋 To-Do List":
-    st.markdown('<div class="box">', unsafe_allow_html=True)
-    st.subheader("Your Tasks")
+elif menu == "📋 To-Do":
+    st.title("📋 To-Do List")
 
-    if "tasks" not in st.session_state:
-        st.session_state.tasks = []
-
-    task = st.text_input("Add a new task")
+    task = st.text_input("Enter new task")
 
     if st.button("Add Task"):
         if task:
             st.session_state.tasks.append(task)
-            st.success("Task added!")
 
-    if st.session_state.tasks:
-        for i, t in enumerate(st.session_state.tasks):
-            col1, col2 = st.columns([3, 1])
-            with col1:
-                st.write(f"{i+1}. {t}")
-            with col2:
-                if st.button(f"❌ Remove {i}", key=i):
-                    st.session_state.tasks.pop(i)
-                    st.rerun()
+    st.subheader("Your Tasks")
 
-    st.markdown("</div>", unsafe_allow_html=True)
+    for i, t in enumerate(st.session_state.tasks):
+        col1, col2 = st.columns([4, 1])
+        with col1:
+            st.write(f"{i+1}. {t}")
+        with col2:
+            if st.button("❌", key=f"del{i}"):
+                st.session_state.tasks.pop(i)
+                st.rerun()
 
 # ----------------------------
-# ABOUT PAGE
+# NOTES APP
+# ----------------------------
+elif menu == "📝 Notes":
+    st.title("📝 Notes App")
+
+    text = st.text_area("Write your notes here", height=200)
+
+    if st.button("Save Notes"):
+        st.session_state.notes = text
+        st.success("Notes saved!")
+
+    st.subheader("Saved Notes")
+    st.write(st.session_state.notes if st.session_state.notes else "No notes yet.")
+
+# ----------------------------
+# ABOUT
 # ----------------------------
 elif menu == "ℹ️ About":
-    st.markdown('<div class="box">', unsafe_allow_html=True)
-    st.subheader("About This App")
-    st.write("✔ Built using Streamlit")
-    st.write("✔ No AI features")
-    st.write("✔ No external modules required beyond Streamlit")
-    st.write("✔ Simple interactive tools website")
-    st.markdown("</div>", unsafe_allow_html=True)
+    st.title("ℹ️ About")
+
+    st.write("""
+    🌐 Arhaan Web Hub v2  
+    - Multi-tool web dashboard  
+    - Built using Streamlit only  
+    - No AI or external modules  
+    - Beginner-friendly but professional structure  
+    """)
 
 # ----------------------------
 # FOOTER
