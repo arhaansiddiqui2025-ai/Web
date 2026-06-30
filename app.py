@@ -3,21 +3,21 @@ import json
 import os
 
 # ----------------------------
-# FILE STORAGE
+# DATA FILE
 # ----------------------------
-DATA_FILE = "data.json"
+FILE = "data.json"
 
-def load_data():
-    if os.path.exists(DATA_FILE):
-        with open(DATA_FILE, "r") as f:
+def load():
+    if os.path.exists(FILE):
+        with open(FILE, "r") as f:
             return json.load(f)
     return {"tasks": []}
 
-def save_data(data):
-    with open(DATA_FILE, "w") as f:
+def save(data):
+    with open(FILE, "w") as f:
         json.dump(data, f)
 
-data = load_data()
+data = load()
 
 if "tasks" not in st.session_state:
     st.session_state.tasks = data["tasks"]
@@ -32,127 +32,109 @@ st.set_page_config(
 )
 
 # ----------------------------
-# GLOBAL UI STYLE
+# PREMIUM GLASS UI
 # ----------------------------
 st.markdown("""
 <style>
 
 .main {
-    background: radial-gradient(circle at top, #070b14, #000000);
+    background: radial-gradient(circle at top, #0a0f1c, #000000);
+    color: white;
 }
 
-/* Title */
 .title {
-    font-size: 52px;
+    font-size: 46px;
     font-weight: 800;
-    color: #ffffff;
-    text-shadow: 0 0 25px rgba(0,255,255,0.12);
+    color: white;
+    text-shadow: 0 0 20px rgba(0,255,255,0.15);
 }
 
 .subtitle {
     color: rgba(255,255,255,0.6);
+    margin-bottom: 20px;
 }
 
-/* Glass cards */
 .card {
     background: rgba(255,255,255,0.05);
     border: 1px solid rgba(255,255,255,0.08);
-    backdrop-filter: blur(24px);
-    border-radius: 20px;
-    padding: 20px;
-    box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-    transition: 0.2s;
+    backdrop-filter: blur(18px);
+    border-radius: 16px;
+    padding: 16px;
+    margin: 10px 0;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
 }
 
-.card:hover {
-    transform: translateY(-6px);
-    border: 1px solid rgba(0,255,255,0.25);
+button {
+    border-radius: 10px !important;
 }
 
-/* Sidebar */
 section[data-testid="stSidebar"] {
-    background: linear-gradient(180deg, #05070d, #0a0f1c);
-}
-
-/* Buttons */
-.stButton > button {
-    background: rgba(255,255,255,0.06);
-    color: white;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.12);
-}
-
-.stButton > button:hover {
-    background: rgba(0,255,255,0.15);
-    border: 1px solid rgba(0,255,255,0.3);
+    background: #05070d;
 }
 
 </style>
 """, unsafe_allow_html=True)
 
 # ----------------------------
-# SIDEBAR NAVIGATION
+# SIDEBAR
 # ----------------------------
 st.sidebar.title("🌐 Arhaan Web Tool")
 
-page = st.sidebar.radio(
-    "Navigate",
-    ["🏠 Dashboard", "📋 Tasks", "📊 Analytics", "ℹ️ About"]
+menu = st.sidebar.radio(
+    "Menu",
+    ["🏠 Dashboard", "📋 Tasks", "🧮 Calculator", "ℹ️ About"]
 )
 
 st.sidebar.markdown("---")
-st.sidebar.caption("Final SaaS Product Version")
+st.sidebar.caption("Mini Pro Glass Edition")
 
 # ----------------------------
 # DASHBOARD
 # ----------------------------
-if page == "🏠 Dashboard":
+if menu == "🏠 Dashboard":
 
     st.markdown('<div class="title">Dashboard</div>', unsafe_allow_html=True)
-    st.markdown('<div class="subtitle">Final SaaS-style control panel</div>', unsafe_allow_html=True)
+    st.markdown('<div class="subtitle">Compact SaaS-style control panel</div>', unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
     with col1:
         st.markdown(f"""
         <div class="card">
-            📋 Total Tasks<br>
-            <h2>{len(st.session_state.tasks)}</h2>
+            📋 Total Tasks<br><h2>{len(st.session_state.tasks)}</h2>
         </div>
         """, unsafe_allow_html=True)
 
     with col2:
         st.markdown("""
         <div class="card">
-            ⚡ System Status<br>
-            <h2>Active</h2>
+            ⚡ Status<br><h2>Active</h2>
         </div>
         """, unsafe_allow_html=True)
 
     with col3:
         st.markdown("""
         <div class="card">
-            🚀 Performance<br>
-            <h2>Optimized</h2>
+            🚀 Mode<br><h2>Pro</h2>
         </div>
         """, unsafe_allow_html=True)
 
 # ----------------------------
 # TASK MANAGER
 # ----------------------------
-elif page == "📋 Tasks":
+elif menu == "📋 Tasks":
 
-    st.markdown('<div class="title">Task Manager</div>', unsafe_allow_html=True)
+    st.markdown('<div class="title">Tasks</div>', unsafe_allow_html=True)
 
-    task = st.text_input("Add new task")
+    task = st.text_input("Add task")
 
-    if st.button("Add Task"):
+    if st.button("Add"):
         if task:
             st.session_state.tasks.append(task)
-            save_data({"tasks": st.session_state.tasks})
+            save({"tasks": st.session_state.tasks})
 
     for i, t in enumerate(st.session_state.tasks):
-        col1, col2 = st.columns([5, 1])
+        col1, col2 = st.columns([6, 1])
 
         with col1:
             st.markdown(f"""
@@ -160,47 +142,57 @@ elif page == "📋 Tasks":
             """, unsafe_allow_html=True)
 
         with col2:
-            if st.button("Delete", key=i):
+            if st.button("❌", key=f"d{i}"):
                 st.session_state.tasks.pop(i)
-                save_data({"tasks": st.session_state.tasks})
+                save({"tasks": st.session_state.tasks})
                 st.rerun()
 
 # ----------------------------
-# ANALYTICS
+# CALCULATOR
 # ----------------------------
-elif page == "📊 Analytics":
+elif menu == "🧮 Calculator":
 
-    st.markdown('<div class="title">Analytics</div>', unsafe_allow_html=True)
+    st.markdown('<div class="title">Calculator</div>', unsafe_allow_html=True)
 
-    total = len(st.session_state.tasks)
-    completed = max(0, total - 1)
+    a = st.number_input("A")
+    b = st.number_input("B")
 
-    st.markdown(f"""
-    <div class="card">
-        📊 Task Overview<br><br>
-        Total Tasks: <b>{total}</b><br>
-        Active Tasks: <b>{total}</b><br>
-        Completed (demo): <b>{completed}</b>
-    </div>
-    """, unsafe_allow_html=True)
+    op = st.selectbox("Operation", ["Add", "Subtract", "Multiply", "Divide"])
+
+    if st.button("Calculate"):
+
+        if op == "Add":
+            r = a + b
+        elif op == "Subtract":
+            r = a - b
+        elif op == "Multiply":
+            r = a * b
+        else:
+            r = a / b if b != 0 else "Error"
+
+        st.markdown(f"""
+        <div class="card">
+            Result: <h2>{r}</h2>
+        </div>
+        """, unsafe_allow_html=True)
 
 # ----------------------------
 # ABOUT
 # ----------------------------
-elif page == "ℹ️ About":
+elif menu == "ℹ️ About":
 
     st.markdown('<div class="title">About</div>', unsafe_allow_html=True)
 
     st.markdown("""
     <div class="card">
-        🌐 <b>Arhaan Web Tool v8 (Final Product)</b><br><br>
-        ✔ Multi-page SaaS structure<br>
-        ✔ Persistent storage system<br>
-        ✔ Dashboard + Analytics system<br>
-        ✔ Ultra modern glass UI<br>
-        ✔ Production-ready layout design
+        🌐 Arhaan Web Tool Mini Pro<br><br>
+        ✔ Glass UI design<br>
+        ✔ Dashboard + tools system<br>
+        ✔ Local data storage<br>
+        ✔ Lightweight and fast<br>
+        ✔ Built for learning + portfolio
     </div>
-    """)
+    """, unsafe_allow_html=True)
 
 # ----------------------------
 # FOOTER
